@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoHub - Your Premier Car Shop</title>
+    <style>
+        /* ===== RESET AND BASE STYLES ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background-color: #f4f4f4;
+            transition: background-color 0.3s ease, color 0.3s ease;
+        }
+
+        /* Dark mode styles */
+        body.dark-mode {
+            background-color: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        body.dark-mode header {
+            background-color: #000;
+        }
+
+        body.dark-mode nav a {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .section {
+            background-color: #222;
+        }
+
+        body.dark-mode .car-card {
+            background-color: #333;
+        }
+
+        body.dark-mode .service-card {
+            background-color: #333;
+        }
+
+        body.dark-mode .contact-form input,
+        body.dark-mode .contact-form textarea {
+            background-color: #333;
+            color: #e0e0e0;
+            border-color: #555;
+        }
+
+        body.dark-mode footer {
+            background-color: #000;
+        }
+
+        /* ===== HEADER STYLES ===== */
+        header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 1rem 2rem;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+            transition: background 0.3s ease;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo::before {
+            content: "🚗";
+            font-size: 2rem;
+        }
+
+        /* ===== NAVIGATION STYLES ===== */
+        nav {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease, text-shadow 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 4px;
+        }
+
+        nav a:hover {
+            color: #ffeb3b;
+            text-shadow: 0 0 8px rgba(255, 235, 59, 0.5);
+        }
+
+        /* ===== MODE TOGGLE BUTTON ===== */
+        .mode-toggle {
+            background-color: rgba(255, 255, 255, 0.2);
+            border: 2px solid white;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            white-space: nowrap;
+        }
+
+        .mode-toggle:hover {
+            background-color: white;
+            color: #1e3c72;
+            transform: scale(1.05);
+        }
+
+        /* ===== SECTION STYLES ===== */
+        .section {
+            padding: 3rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            margin-bottom: 2rem;
+            border-radius: 10px;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            transition: background-color 0.3s ease;
+        }
+
+        .section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1e3c72;
+            text-align: center;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section h2::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 80px;
+            height: 4px;
+            background: linear-gradient(90deg, #1e3c72, #2a5298);
+            border-radius: 2px;
+        }
+
+        body.dark-mode .section h2 {
+            color: #64b5f6;
+        }
+
+        /* ===== HOME SECTION ===== */
+        #home {
+            text-align: center;
+            background: linear-gradient(135deg, rgba(30, 60, 114, 0.1), rgba(42, 82, 152, 0.1));
+        }
+
+        .welcome-message {
+            font-size: 1.3rem;
+            color: #555;
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+        }
+
+        body.dark-mode .welcome-message {
+            color: #aaa;
+        }
+
+        .welcome-heading {
+            font-size: 3rem;
+            color: #1e3c72;
+            margin-bottom: 2rem;
+            font-weight: 800;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
+            animation: slideIn 0.8s ease-out;
+        }
+
+        body.dark-mode .welcome-heading {
+            color: #64b5f6;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .banner-image {
+            width: 100%;
+            max-width: 800px;
+            height: 300px;
+            object-fit: cover;
+            border-radius: 10px;
+            margin-top: 2rem;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem 2rem;
+            font-size: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin-top: 2rem;
+            font-weight: bold;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+        }
+
+        .welcome-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.3);
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+        }
+
+        /* ===== CARS SECTION ===== */
+        .cars-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .car-card {
+            background-color: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+
+        .car-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 8px 20px rgba(30, 60, 114, 0.3);
+        }
+
+        .car-image {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            background-color: #e0e0e0;
+        }
+
+        .car-info {
+            padding: 1.5rem;
+        }
+
+        .car-name {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #1e3c72;
+            margin-bottom: 0.5rem;
+        }
+
+        body.dark-mode .car-name {
+            color: #64b5f6;
+        }
+
+        .car-price {
+            font-size: 1.3rem;
+            color: #ff6b6b;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .car-description {
+            color: #666;
+            margin-bottom: 1.5rem;
+            line-height: 1.5;
+        }
+
+        body.dark-mode .car-description {
+            color: #aaa;
+        }
+
+        .buy-btn {
+            background: linear-gradient(135deg, #ff6b6b, #ee5a6f);
+            color: white;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1rem;
+            width: 100%;
+            transition: all 0.3s ease;
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(135deg, #ee5a6f, #ff6b6b);
+            transform: scale(1.05);
+            box-shadow: 0 4px 8px rgba(255, 107, 107, 0.3);
+        }
+
+        /* ===== SERVICES SECTION ===== */
+        .services-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .service-card {
+            background-color: white;
+            padding: 2rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            transition: all 0.3s ease;
+            border-top: 4px solid #1e3c72;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.15);
+            border-top-color: #ff6b6b;
+        }
+
+        .service-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.5rem;
+            color: #1e3c72;
+            margin-bottom: 1rem;
+        }
+
+        body.dark-mode .service-card h3 {
+            color: #64b5f6;
+        }
+
+        .service-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+
+        body.dark-mode .service-card p {
+            color: #aaa;
+        }
+
+        /* ===== ABOUT SECTION ===== */
+        .about-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+            margin-top: 2rem;
+        }
+
+        .about-text p {
+            margin-bottom: 1rem;
+            line-height: 1.8;
+            font-size: 1.05rem;
+            color: #555;
+        }
+
+        body.dark-mode .about-text p {
+            color: #aaa;
+        }
+
+        .about-image {
+            width: 100%;
+            border-radius: 10px;
+            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
+        }
+
+        /* ===== CONTACT SECTION ===== */
+        .contact-content {
+            max-width: 600px;
+            margin: 2rem auto;
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .contact-form label {
+            font-weight: bold;
+            margin-bottom: 0.5rem;
+            color: #1e3c72;
+        }
+
+        body.dark-mode .contact-form label {
+            color: #64b5f6;
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            padding: 1rem;
+            border: 2px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            font-family: inherit;
+            transition: border-color 0.3s ease;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: #1e3c72;
+            box-shadow: 0 0 8px rgba(30, 60, 114, 0.2);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .submit-btn {
+            background: linear-gradient(135deg, #1e3c72, #2a5298);
+            color: white;
+            padding: 1rem;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: bold;
+            font-size: 1.1rem;
+            transition: all 0.3s ease;
+        }
+
+        .submit-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 12px rgba(0, 0, 0, 0.2);
+            background: linear-gradient(135deg, #2a5298, #1e3c72);
+        }
+
+        .error-message {
+            color: #ff6b6b;
+            font-size: 0.9rem;
+            margin-top: 0.3rem;
+            display: none;
+        }
+
+        .error-message.show {
+            display: block;
+        }
+
+        /* ===== FOOTER ===== */
+        footer {
+            background-color: #1e3c72;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+            margin-top: 2rem;
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 768px) {
+            .header-content {
+                flex-direction: column;
+                gap: 1rem;
+            }
+
+            nav {
+                width: 100%;
+                justify-content: center;
+                gap: 1rem;
+            }
+
+            .section h2 {
+                font-size: 2rem;
+            }
+
+            .welcome-heading {
+                font-size: 2rem;
+            }
+
+            .banner-image {
+                height: 200px;
+            }
+
+            .cars-container {
+                grid-template-columns: 1fr;
+            }
+
+            .services-container {
+                grid-template-columns: 1fr;
+            }
+
+            .about-content {
+                grid-template-columns: 1fr;
+            }
+
+            nav a {
+                padding: 0.3rem 0.5rem;
+                font-size: 0.9rem;
+            }
+
+            .mode-toggle {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.9rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .section {
+                padding: 1.5rem 1rem;
+            }
+
+            .section h2 {
+                font-size: 1.5rem;
+            }
+
+            .welcome-heading {
+                font-size: 1.5rem;
+            }
+
+            nav a {
+                padding: 0.3rem 0.3rem;
+                font-size: 0.75rem;
+            }
+
+            .logo {
+                font-size: 1.2rem;
+            }
+
+            .logo::before {
+                font-size: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- ===== HEADER AND NAVIGATION ===== -->
+    <header>
+        <div class="header-content">
+            <div class="logo">AutoHub</div>
+            <nav>
+                <a href="#home">Home</a>
+                <a href="#cars">Cars</a>
+                <a href="#services">Services</a>
+                <a href="#about">About</a>
+                <a href="#contact">Contact</a>
+                <!-- Dark/Light mode toggle button -->
+                <button class="mode-toggle" onclick="toggleDarkMode()">🌙 Dark Mode</button>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ===== HOME SECTION ===== -->
+    <section id="home" class="section">
+        <p class="welcome-message">Welcome to AutoHub</p>
+        <h1 class="welcome-heading">Your Trusted Car Shop</h1>
+        <p class="welcome-message">Find your perfect vehicle with us!</p>
+        <!-- Banner image (using a placeholder image service) -->
+        <img src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=800&h=300&fit=crop" alt="Banner - Luxury Cars" class="banner-image" onerror="this.style.backgroundColor='#ddd';">
+        <!-- Welcome button that displays an alert -->
+        <button class="welcome-btn" onclick="displayWelcomeMessage()">🎉 Welcome Message</button>
+    </section>
+
+    <!-- ===== CARS SECTION ===== -->
+    <section id="cars" class="section">
+        <h2>Our Cars</h2>
+        <div class="cars-container">
+            <!-- Car Card 1 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=280&h=200&fit=crop" alt="Sports Car" class="car-image" onerror="this.style.backgroundColor='#ddd';">
+                <div class="car-info">
+                    <h3 class="car-name">Tesla Model 3</h3>
+                    <p class="car-price">$45,000</p>
+                    <p class="car-description">Electric sedan with advanced technology and eco-friendly performance.</p>
+                    <button class="buy-btn" onclick="buyNow('Tesla Model 3')">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Car Card 2 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1494976866556-6812c9d1c72e?w=280&h=200&fit=crop" alt="SUV" class="car-image" onerror="this.style.backgroundColor='#ddd';">
+                <div class="car-info">
+                    <h3 class="car-name">Toyota Fortuner</h3>
+                    <p class="car-price">$35,000</p>
+                    <p class="car-description">Powerful SUV perfect for families with excellent off-road capability.</p>
+                    <button class="buy-btn" onclick="buyNow('Toyota Fortuner')">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Car Card 3 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1605559424843-9e4c3ca4628d?w=280&h=200&fit=crop" alt="Luxury Car" class="car-image" onerror="this.style.backgroundColor='#ddd';">
+                <div class="car-info">
+                    <h3 class="car-name">BMW 7 Series</h3>
+                    <p class="car-price">$85,000</p>
+                    <p class="car-description">Luxury sedan with premium features and cutting-edge technology.</p>
+                    <button class="buy-btn" onclick="buyNow('BMW 7 Series')">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Car Card 4 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1552820728-8ac41f1ce891?w=280&h=200&fit=crop" alt="Compact Car" class="car-image" onerror="this.style.backgroundColor='#ddd';">
+                <div class="car-info">
+                    <h3 class="car-name">Honda Civic</h3>
+                    <p class="car-price">$28,000</p>
+                    <p class="car-description">Reliable compact car with fuel efficiency and comfortable interior.</p>
+                    <button class="buy-btn" onclick="buyNow('Honda Civic')">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Car Card 5 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1617654112368-307921291f12?w=280&h=200&fit=crop" alt="Electric Car" class="car-image" onerror="this.style.backgroundColor='#ddd';">
+                <div class="car-info">
+                    <h3 class="car-name">Nissan Leaf</h3>
+                    <p class="car-price">$32,000</p>
+                    <p class="car-description">Eco-friendly electric car with extended battery range and smart features.</p>
+                    <button class="buy-btn" onclick="buyNow('Nissan Leaf')">Buy Now</button>
+                </div>
+            </div>
+
+            <!-- Car Card 6 -->
+            <div class="car-card">
+                <img src="https://images.unsplash.com/photo-1609708536965-59e59ea28d12?w=280&h=200&fit=crop" alt="Sports Car" class="car-image" onerror="this.style.backgroundColor='#ddd';">
+                <div class="car-info">
+                    <h3 class="car-name">Ferrari F8 Tributo</h3>
+                    <p class="car-price">$280,000</p>
+                    <p class="car-description">High-performance sports car with exceptional speed and handling.</p>
+                    <button class="buy-btn" onclick="buyNow('Ferrari F8 Tributo')">Buy Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== SERVICES SECTION ===== -->
+    <section id="services" class="section">
+        <h2>Our Services</h2>
+        <div class="services-container">
+            <!-- Service Card 1 -->
+            <div class="service-card">
+                <div class="service-icon">🔧</div>
+                <h3>Car Repair</h3>
+                <p>Professional repair services for all car models. Our certified technicians ensure quality workmanship and quick turnaround times.</p>
+            </div>
+
+            <!-- Service Card 2 -->
+            <div class="service-card">
+                <div class="service-icon">💦</div>
+                <h3>Car Washing</h3>
+                <p>Complete car washing and detailing services. We use eco-friendly products to keep your car clean and protected.</p>
+            </div>
+
+            <!-- Service Card 3 -->
+            <div class="service-card">
+                <div class="service-icon">🛡️</div>
+                <h3>Car Insurance</h3>
+                <p>Comprehensive insurance plans for your vehicle. Get protection and peace of mind with our affordable packages.</p>
+            </div>
+
+            <!-- Service Card 4 -->
+            <div class="service-card">
+                <div class="service-icon">🔍</div>
+                <h3>Car Inspection</h3>
+                <p>Thorough vehicle inspection and diagnostics. We identify issues early to prevent costly repairs later.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- ===== ABOUT SECTION ===== -->
+    <section id="about" class="section">
+        <h2>About Us</h2>
+        <div class="about-content">
+            <div class="about-text">
+                <p><strong>Welcome to AutoHub</strong>, your premier destination for quality vehicles and exceptional service!</p>
+                <p>With over 20 years of experience in the automotive industry, we pride ourselves on offering a wide selection of vehicles to meet every need and budget.</p>
+                <p>Our team of expert mechanics and sales professionals is dedicated to providing you with the best customer experience. We believe in transparency, quality, and customer satisfaction.</p>
+                <p>Whether you're looking to buy a car, need maintenance, or want to explore financing options, AutoHub is here to help you every step of the way.</p>
+                <p><strong>Visit us today and drive home in your dream car!</strong></p>
+            </div>
+            <img src="https://images.unsplash.com/photo-1489824904134-891ab64532f1?w=400&h=300&fit=crop" alt="About Us Image" class="about-image" onerror="this.style.backgroundColor='#ddd';">
+        </div>
+    </section>
+
+    <!-- ===== CONTACT SECTION ===== -->
+    <section id="contact" class="section">
+        <h2>Contact Us</h2>
+        <div class="contact-content">
+            <form class="contact-form" onsubmit="validateForm(event)">
+                <!-- Name field -->
+                <div class="form-group">
+                    <label for="name">Full Name</label>
+                    <input type="text" id="name" name="name" placeholder="Enter your full name" required>
+                    <span class="error-message" id="nameError">Please enter a valid name (at least 3 characters)</span>
+                </div>
+
+                <!-- Email field -->
+                <div class="form-group">
+                    <label for="email">Email Address</label>
+                    <input type="email" id="email" name="email" placeholder="Enter your email address" required>
+                    <span class="error-message" id="emailError">Please enter a valid email address</span>
+                </div>
+
+                <!-- Message field -->
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" placeholder="Enter your message here..." required></textarea>
+                    <span class="error-message" id="messageError">Please enter a message (at least 10 characters)</span>
+                </div>
+
+                <!-- Submit button -->
+                <button type="submit" class="submit-btn">Send Message</button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ===== FOOTER ===== -->
+    <footer>
+        <p>&copy; 2026 AutoHub - Your Trusted Car Shop. All Rights Reserved.</p>
+        <p>📍 123 Car Street, Auto City | 📞 +1-800-CAR-SHOP | 📧 info@autohub.com</p>
+    </footer>
+
+    <script>
+        /* ===== JAVASCRIPT FUNCTIONS ===== */
+
+        /**
+         * Function: toggleDarkMode
+         * Purpose: Toggle between light mode and dark mode
+         * How it works: Adds/removes the 'dark-mode' class from the body element
+         * and updates the button text accordingly
+         */
+        function toggleDarkMode() {
+            // Get the body element
+            const body = document.body;
+            
+            // Toggle the dark-mode class
+            body.classList.toggle('dark-mode');
+            
+            // Get the mode toggle button
+            const modeToggle = document.querySelector('.mode-toggle');
+            
+            // Update button text based on current mode
+            if (body.classList.contains('dark-mode')) {
+                modeToggle.textContent = '☀️ Light Mode';
+                // Save preference to localStorage so it persists on page reload
+                localStorage.setItem('theme', 'dark');
+            } else {
+                modeToggle.textContent = '🌙 Dark Mode';
+                localStorage.setItem('theme', 'light');
+            }
+        }
+
+        /**
+         * Function: displayWelcomeMessage
+         * Purpose: Display a welcome alert when the welcome button is clicked
+         * This adds an interactive feature to the home section
+         */
+        function displayWelcomeMessage() {
+            alert('🎉 Welcome to Our Car Shop! 🚗\n\nExplore our amazing collection of vehicles and find your perfect match!\n\nThank you for visiting AutoHub!');
+        }
+
+        /**
+         * Function: buyNow
+         * Purpose: Show a purchase confirmation when "Buy Now" button is clicked
+         * Parameters: carName - the name of the car being purchased
+         */
+        function buyNow(carName) {
+            alert(`🎊 Great Choice!\n\nYou have selected: ${carName}\n\nPlease visit our showroom or contact us for further details!\n\nThank you for your interest!`);
+        }
+
+        /**
+         * Function: validateForm
+         * Purpose: Validate the contact form before submission
+         * Checks:
+         *   1. Name field is not empty and has at least 3 characters
+         *   2. Email field contains a valid email format
+         *   3. Message field is not empty and has at least 10 characters
+         * Parameters: event - the form submission event
+         */
+        function validateForm(event) {
+            // Prevent the form from actually submitting to a server
+            event.preventDefault();
+
+            // Get form input values
+            const name = document.getElementById('name').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const message = document.getElementById('message').value.trim();
+
+            // Flag to track if form is valid
+            let isValid = true;
+
+            // Clear all error messages first
+            clearErrorMessages();
+
+            // ===== NAME VALIDATION =====
+            if (name.length < 3) {
+                showError('nameError');
+                isValid = false;
+            }
+
+            // ===== EMAIL VALIDATION =====
+            // Regular expression to validate email format
+            const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (!emailPattern.test(email)) {
+                showError('emailError');
+                isValid = false;
+            }
+
+            // ===== MESSAGE VALIDATION =====
+            if (message.length < 10) {
+                showError('messageError');
+                isValid = false;
+            }
+
+            // ===== FORM SUBMISSION =====
+            // If all validations pass, show success message and reset form
+            if (isValid) {
+                alert(`✅ Success!\n\nThank you, ${name}!\n\nYour message has been received.\nWe will get back to you soon at ${email}\n\n📧 Keep an eye on your inbox!`);
+                
+                // Reset form fields to empty
+                document.querySelector('.contact-form').reset();
+            }
+        }
+
+        /**
+         * Function: showError
+         * Purpose: Display an error message for a specific form field
+         * Parameters: errorId - the ID of the error message element
+         */
+        function showError(errorId) {
+            const errorElement = document.getElementById(errorId);
+            errorElement.classList.add('show');
+        }
+
+        /**
+         * Function: clearErrorMessages
+         * Purpose: Clear all error messages from the form
+         * This is called before validation to remove any previous error displays
+         */
+        function clearErrorMessages() {
+            // Get all error message elements
+            const errorMessages = document.querySelectorAll('.error-message');
+            
+            // Remove 'show' class from all error messages
+            errorMessages.forEach(error => {
+                error.classList.remove('show');
+            });
+        }
+
+        /**
+         * Event Listener: DOMContentLoaded
+         * Purpose: Run code after the HTML page has fully loaded
+         * This is used to restore the user's preferred theme (dark or light mode)
+         */
+        document.addEventListener('DOMContentLoaded', function() {
+            // Check if user previously selected dark mode
+            const savedTheme = localStorage.getItem('theme');
+            
+            if (savedTheme === 'dark') {
+                // If dark mode was saved, enable it and update button text
+                document.body.classList.add('dark-mode');
+                document.querySelector('.mode-toggle').textContent = '☀️ Light Mode';
+            }
+        });
+
+        /**
+         * Event Listeners: Form input fields
+         * Purpose: Clear error messages when user starts typing
+         * This provides better user experience by hiding errors as they correct them
+         */
+        document.getElementById('name').addEventListener('input', clearErrorMessages);
+        document.getElementById('email').addEventListener('input', clearErrorMessages);
+        document.getElementById('message').addEventListener('input', clearErrorMessages);
+    </script>
+</body>
+</html>
